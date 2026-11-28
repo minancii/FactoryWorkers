@@ -143,11 +143,13 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="ProductionWorker.cpp" />
     <ClCompile Include="ShiftSupervisor.cpp" />
+    <ClCompile Include="TeamLeader.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Employee.h" />
     <ClInclude Include="ProductionWorker.h" />
     <ClInclude Include="ShiftSupervisor.h" />
+    <ClInclude Include="TeamLeader.h" />
     <ClInclude Include="Validation.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
