@@ -1,5 +1,6 @@
 #include <iostream>
 #include <stdexcept>
+#include "ShiftSupervisor.h"
 #include "Employee.h"
 #include "ProductionWorker.h"
 
@@ -99,6 +100,56 @@ int main()
         cout << "PASS: Zero hourly rate accepted.\n";
     else
         cout << "FAIL: Incorrect hourly rate.\n";
+    // Shift supervisor test
+    cout << "\n--- Shift Supervisor Test ---\n";
 
+    ShiftSupervisor supervisor(
+        "Kai Brooks", "E104", "2020-01-05",
+        61000.00, 3500.00);
+
+    supervisor.print();
+
+    // Valid supervisor updates
+    cout << "\n--- Supervisor Update Test ---\n";
+
+    supervisor.setAnnualSalary(63000.00);
+    supervisor.setAnnualBonus(4000.00);
+
+    cout << "Updated annual salary: $"
+        << supervisor.getAnnualSalary() << '\n';
+
+    cout << "Updated annual bonus: $"
+        << supervisor.getAnnualBonus() << '\n';
+
+    // Invalid bonus test
+    cout << "\n--- Invalid Supervisor Bonus Test ---\n";
+
+    try
+    {
+        supervisor.setAnnualBonus(-500.00);
+        cout << "FAIL: Negative bonus accepted.\n";
+    }
+    catch (const invalid_argument& e)
+    {
+        cout << "Rejected: " << e.what() << '\n';
+
+        cout << "Bonus after rejected update: $"
+            << supervisor.getAnnualBonus() << '\n';
+
+        if (supervisor.getAnnualBonus() == 4000.00)
+            cout << "PASS: Previous bonus retained.\n";
+        else
+            cout << "FAIL: Previous bonus changed.\n";
+    }
+
+    // Zero bonus boundary test
+    cout << "\n--- Zero Bonus Test ---\n";
+
+    supervisor.setAnnualBonus(0.0);
+
+    if (supervisor.getAnnualBonus() == 0.0)
+        cout << "PASS: Zero bonus accepted.\n";
+    else
+        cout << "FAIL: Incorrect bonus value.\n";
     return 0;
 }
